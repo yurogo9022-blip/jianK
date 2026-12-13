@@ -104,7 +104,7 @@
     .attr("stroke", "#fff").attr("stroke-width", 0.8).attr("stroke-linejoin", "round");
   const tipLen = d => (d.main ? BIG * 10 / 12 : ARROW);
 
-  // 不提供縮放／平移：滑鼠滾輪只用來上下捲動網頁
+  // 電腦版不提供縮放／平移（滑鼠滾輪只用來上下捲動網頁）；手機版縮放見 applyZoomMode()
   // 點空白處：取消選取，並收起所有展開的備註
   svg.on("click", e => {
     if (e.target !== svg.node()) return;
@@ -141,8 +141,31 @@
   // SHIFT：整張圖往右下平移的距離（px）
   const SHIFT_X = 30, SHIFT_Y = 20;
   const pinXY = p => [SHIFT_X + W / 2 + p[0] * W / 2, SHIFT_Y + M + (p[1] + 1) / 2 * (H - 2 * M - BOTTOM)];
+  // 手機專用（觸控螢幕＋窄畫面）：關係圖用固定的「虛擬畫布」排版，可雙指縮放、拖曳移動
+  // 電腦（就算視窗拉窄）不會進入這個模式，也不能縮放
+  const MOBILE_W = 1500, MOBILE_H = 1080;
+  const MOBILE_Q = "(max-width: 900px) and (pointer: coarse)";
+  const isMobile = () => window.matchMedia(MOBILE_Q).matches;
+  const zoom = d3.zoom().scaleExtent([0.15, 3]).on("zoom", e => root.attr("transform", e.transform));
+  let zoomMode = null, zoomWidth = 0;
+  function applyZoomMode() {
+    const mobile = isMobile();
+    // 只在模式或寬度改變時重設（避免手機網址列伸縮時把使用者縮放的畫面重置）
+    if (mobile === zoomMode && (!mobile || wrap.clientWidth === zoomWidth)) return;
+    zoomMode = mobile; zoomWidth = wrap.clientWidth;
+    if (mobile) {
+      svg.call(zoom).on("dblclick.zoom", null);
+      const k = wrap.clientWidth / W;
+      svg.call(zoom.transform, d3.zoomIdentity.translate(0, Math.max(0, (wrap.clientHeight - H * k) / 2)).scale(k));
+    } else {
+      svg.on(".zoom", null);
+      root.attr("transform", null);
+    }
+  }
   function size() {
-    W = wrap.clientWidth; H = wrap.clientHeight;
+    W = isMobile() ? MOBILE_W : wrap.clientWidth;
+    H = isMobile() ? MOBILE_H : wrap.clientHeight;
+    applyZoomMode();
     people.forEach(n => {
       if (n.pin) [n.fx, n.fy] = pinXY(n.pin);
     });
@@ -417,6 +440,8 @@
     renderTable();
     const p = document.getElementById("panel");
     p.scrollTop = 0;
+    // 手機：在關係圖點人物後，自動捲到下方的人物資訊
+    if (fromGraph && id && isMobile()) p.scrollIntoView({ behavior: "smooth", block: "start" });
     p.classList.remove("panel-enter"); void p.offsetWidth; p.classList.add("panel-enter"); // 重新開啟的淡入效果
   }
 
