@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>簡K事件 全網最詳細關係網</title>
+<meta name="description" content="簡K事件人物關係網：事件主角、各方立場、互動關係與全程大事記。">
+<meta property="og:title" content="簡K事件 全網最詳細關係網">
+<meta property="og:description" content="簡K事件人物關係網：事件主角、各方立場、互動關係與全程大事記。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="title">人物關係網</h1>
+  <input id="search" type="search" placeholder="搜尋人物或關係…" autocomplete="off">
+</header>
+
+<main>
+  <section id="graph-wrap">
+    <svg id="graph"></svg>
+    <div id="legend"></div>
+    <div id="hint">拖曳人物・點人物看關係・點箭頭看備註・點空白處取消／收起備註</div>
+  </section>
+  <aside id="panel"></aside>
+</main>
+
+<section id="timeline-wrap"></section>
+
+<section id="table-wrap">
+  <h2>關係表 <span id="count" class="muted"></span></h2>
+  <div class="table-scroll">
+    <table id="table">
+      <thead><tr>
+        <th data-k="a">人物</th><th data-k="label">關係</th><th data-k="b">對象</th><th data-k="desc">說明</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
