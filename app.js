@@ -143,10 +143,10 @@
   const pinXY = p => [SHIFT_X + W / 2 + p[0] * W / 2, SHIFT_Y + M + (p[1] + 1) / 2 * (H - 2 * M - BOTTOM)];
   // 手機專用（觸控螢幕＋窄畫面）：關係圖用固定的「虛擬畫布」排版，可雙指縮放、拖曳移動
   // 電腦（就算視窗拉窄）不會進入這個模式，也不能縮放
-  const MOBILE_W = 1500, MOBILE_H = 1080;
+  const MOBILE_W = 2600, MOBILE_H = 1870; // 畫布越大，頭貼和字相對越小
   const MOBILE_Q = "(max-width: 900px) and (pointer: coarse)";
   const isMobile = () => window.matchMedia(MOBILE_Q).matches;
-  const zoom = d3.zoom().scaleExtent([0.15, 3]).on("zoom", e => root.attr("transform", e.transform));
+  const zoom = d3.zoom().scaleExtent([0.1, 3]).on("zoom", e => root.attr("transform", e.transform));
   let zoomMode = null, zoomWidth = 0;
   function applyZoomMode() {
     const mobile = isMobile();
@@ -380,6 +380,8 @@
 
   size();
   new ResizeObserver(size).observe(wrap);
+  // 手機模擬切換（觸控／非觸控）時也重新排版
+  window.matchMedia(MOBILE_Q).addEventListener("change", size);
 
   // ---------- 高亮 ----------
   const sid = x => (typeof x === "object" ? x.id : x);
