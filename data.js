@@ -99,6 +99,7 @@ window.RELATION_DATA = {
     { source: "meme", target: "jian", label: "索取資訊", order: 19, labelAt: 0.8, desc: "比對過雙方資訊後，公開向簡幸甫道歉並賠償10萬元新台幣\n道歉貼文：\n- [迷因台式民主 Facebook 道歉貼文](https://www.facebook.com/meme1681/posts/pfbid0ryn4SFznXhXpNiJ8j8iaVQJaMGcWL3W9xRobBTA1XeAYnYjBaVERypcoZb7jJyyhl)" },
     { source: "meme", target: "hong", label: "希望拍片聊此事", order: 18, labelAt: 0.5, desc: "希望洪寶寶拍片聊此事" },
     { source: "wenbao", target: "hong", label: "攻擊", order: 18, color: "#d8574b", offset: 10, labelAt: 0.1, desc: "- 造謠其為陳世軒服務處人員\n- 聯合洪寶寶親妹妹，將洪寶寶家務事公開" },
+    { source: "hong", target: "duo", label: "評為幼稚", order: 18, desc: "後續：\n- 洛狗、鶴鶴兩人虛心接受\n洪寶寶的第一支影片：\n1.[【簡K事件終局】白營KOL撕破臉！真正的亂源浮出來了](https://youtu.be/rVuJF-PNxK4)", route: [[-0.72, 0.65], [-0.84, 0.36]], labelAt: 0.55 },
     { source: "hong", target: "wenbao", label: "拍影片回擊", order: 18, color: "#d8574b", offset: 10, labelAt: 0.5, labelShift: [42, -6], desc: "- 事後有向問爆幫部分人士提起法律告訴\n反擊邏輯思考：\n1.[不禮貌鄉民團對話曝光！KK竟替「廈門邏輯一哥」背書？民眾黨請出面](https://youtu.be/9Xz6TOSW0S4)\n家務事被公開後的回應：\n1.[洪寶寶家暴、欠債、沒照顧母親？這次我把錄音與完整對話全部攤開](https://youtu.be/Z734Y7i_vTs)" },
     // 機掰亂洨二人組
     { source: "rude", target: "tpp", label: "施壓、溝通", order: 16, sub: 0, desc: "陪同KK與中評會見面，表示中評委已了解事件經過，並承諾會以最快時間召開會議做出決議\n貼文截圖：\n![不禮貌鄉民團發文：參加中評會與KK的見面](img/rude_tpp_talk.jpg)", labelAt: 0.5 },
