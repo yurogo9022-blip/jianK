@@ -15,7 +15,7 @@
   const hidden = new Set();
   let selected = null, query = "", sortKey = null, sortDir = 1;
 
-  document.getElementById("title").textContent = D.title || "人物關係網";
+  { const h = document.getElementById("title"); h.textContent = D.title || "人物關係網"; const s = document.createElement("span"); s.className = "title-tip"; s.textContent = "（推薦使用電腦觀看）"; h.appendChild(s); }
   document.title = D.title || "人物關係網";
 
   // ---------- 備註排版 ----------
