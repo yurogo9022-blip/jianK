@@ -101,6 +101,7 @@ window.RELATION_DATA = {
     { source: "wenbao", target: "hong", label: "攻擊", order: 18, color: "#d8574b", offset: 10, labelAt: 0.1, desc: "- 造謠其為陳世軒服務處人員\n- 聯合洪寶寶親妹妹，將洪寶寶家務事公開" },
     { source: "hong", target: "wenbao", label: "拍影片回擊", order: 18, color: "#d8574b", offset: 10, labelAt: 0.5, labelShift: [42, -6], desc: "- 事後有向問爆幫部分人士提起法律告訴\n反擊邏輯思考：\n1.[不禮貌鄉民團對話曝光！KK竟替「廈門邏輯一哥」背書？民眾黨請出面](https://youtu.be/9Xz6TOSW0S4)\n家務事被公開後的回應：\n1.[洪寶寶家暴、欠債、沒照顧母親？這次我把錄音與完整對話全部攤開](https://youtu.be/Z734Y7i_vTs)" },
     // 機掰亂洨二人組
+    { source: "rude", target: "tpp", label: "施壓、溝通", order: 16, sub: 0, desc: "", route: [[-0.30, 0.07], [0.04, 0.05]], labelAt: 0.62 },
     { source: "duo", target: "meme", label: "偶爾交換意見", bg: true, desc: "", twoWay: true, labelAt: 0.8 },
     { source: "duo", target: "xufu", label: "建議撤掉選舉看板", order: 11, via: [[-1.3, 1.6], [1.25, 1.1]], labelAt: 0.55,
       desc: "建議撤掉和簡幸甫有關的水果店選舉看板\n爭議：\n- 部分民眾黨支持者認為，不該以尚未確定的事情要求候選人撤看板，有未審先判之虞\n- 洛狗則認為這是選戰輿論上的需求，撤掉比較好\n許甫回應：\n- 站在選戰角度，確實撤掉比較好\n- 但撤掉等於一種表態，不符合他面對事情的查證精神" },
