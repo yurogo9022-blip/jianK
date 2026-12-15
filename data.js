@@ -96,7 +96,7 @@ window.RELATION_DATA = {
     { source: "2chill", target: "jian", label: "邀請上直播澄清", order: 17, desc: "直播影片：\n1.[2CHILL直播：男方線上直球對決](https://www.youtube.com/live/KbeXRdTdfkg)", color: "#5fb36f", labelAt: 0.26 },
     { source: "logic", target: "luogou", label: "曾經有過節", bg: true, both: true, via: [[-0.95, -0.55], [-1.12, 0.1]], labelAt: 0.2,
       desc: "詳見：\n1.[起因](https://youtu.be/1VEVQiHB3Qw)\n2.[洛狗回應](https://youtu.be/YoWBK-lg4D4)\n3.[邏輯思考回應](https://youtu.be/_mv_SNOAozQ)" },
-    { source: "meme", target: "rude", label: "前期相信", order: 5, offset: -8, desc: "前期相信女方，所以對簡幸甫進行大量攻擊和批評" },
+    { source: "meme", target: "rude", label: "前期相信、後期質疑", order: 5, color: "#d8574b", offset: -8, desc: "前期：\n- 相信女方，所以對簡幸甫進行大量攻擊和批評\n後期：\n- 質疑不禮貌鄉民團成為問爆幫的槍手，藉此鬥爭民眾黨內派系" },
     { source: "meme", target: "jian", label: "索取資訊", order: 19, labelAt: 0.8, desc: "比對過雙方資訊後，公開向簡幸甫道歉並賠償10萬元新台幣\n道歉貼文：\n- [迷因台式民主 Facebook 道歉貼文](https://www.facebook.com/meme1681/posts/pfbid0ryn4SFznXhXpNiJ8j8iaVQJaMGcWL3W9xRobBTA1XeAYnYjBaVERypcoZb7jJyyhl)" },
     { source: "meme", target: "hong", label: "希望拍片聊此事", order: 18, labelAt: 0.5, desc: "希望洪寶寶拍片聊此事" },
     { source: "wenbao", target: "hong", label: "攻擊", order: 18, color: "#d8574b", offset: 10, labelAt: 0.1, desc: "- 造謠其為陳世軒服務處人員\n- 聯合洪寶寶親妹妹，將洪寶寶家務事公開" },
