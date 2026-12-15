@@ -15,7 +15,7 @@
   const hidden = new Set();
   let selected = null, query = "", sortKey = null, sortDir = 1;
 
-  { const h = document.getElementById("title"); h.textContent = D.title || "人物關係網"; const s = document.createElement("span"); s.className = "title-tip"; s.textContent = "（推薦使用電腦觀看）"; h.appendChild(s); }
+  { const h = document.getElementById("title"); h.textContent = D.title || "人物關係網"; const s = document.createElement("span"); s.className = "title-tip"; s.textContent = "（推薦使用電腦觀看）"; h.appendChild(s); const d = document.createElement("div"); d.className = "title-note"; d.textContent = "此網頁為洛狗所創，僅代表洛狗主觀分析觀點，不全然代表客觀事實"; h.appendChild(d); }
   document.title = D.title || "人物關係網";
 
   // ---------- 備註排版 ----------
@@ -396,6 +396,7 @@
   }
   const visible = n => (n.isCluster ? n.nodes.some(m => !hidden.has(m.group)) : !hidden.has(n.group));
   function focus(id, linkIdx) {
+    if (replay) return applyReplay(linkIdx);
     nodeSel.style("display", d => visible(d) ? null : "none");
     drawClusters();
     const lv = d => visible(d.source) && visible(d.target) ? null : "none";
@@ -426,10 +427,81 @@
     });
   }
 
+  // ---------- 事件順序回放 ----------
+  // replay = { i }：目前播到 STEPS[i]（-1＝還沒開始，所有箭頭都隱藏）；null＝一般模式
+  let replay = null;
+  const keyOf = l => (l.bg ? 0 : l.order);
+  const STEPS = [...new Set(links.map(keyOf).filter(k => k != null))].sort((a, b) => a - b);
+  const stepLinks = k => links.filter(l => keyOf(l) === k).sort((a, b) => (a.sub ?? 1) - (b.sub ?? 1) || a.i - b.i);
+  function applyReplay(hov) {
+    nodeSel.style("display", null);
+    drawClusters();
+    const cur = replay.i >= 0 ? STEPS[replay.i] : -Infinity;
+    const shown = d => keyOf(d) != null && keyOf(d) <= cur;
+    const now = d => keyOf(d) === cur || d.i === hov;
+    const disp = d => (shown(d) ? null : "none");
+    linkSel.style("display", disp).classed("dim", false).classed("rp-past", d => !now(d)).classed("hl", now)
+      .style("stroke", lineColor)
+      .attr("marker-end", d => d.both ? null : markerFor(d, false))
+      .attr("marker-start", d => d.twoWay ? markerFor(d, false) : null);
+    hitSel.style("display", disp);
+    casingSel.style("display", disp).classed("dim", false).classed("rp-past", d => !now(d));
+    labelSel.style("display", disp).classed("dim", false).classed("rp-past", d => !now(d)).classed("hl", now);
+    // 已經出場的人物正常顯示，還沒出場的變暗
+    const on = new Set();
+    links.filter(shown).forEach(l => { on.add(sid(l.source)); on.add(sid(l.target)); });
+    withMembers(on);
+    nodeSel.classed("dim", d => !on.has(d.id)).classed("sel", false).classed("match", false);
+    clusterSel.classed("dim", c => !on.has(c.id));
+  }
+  function replayGo(i) {
+    replay.i = Math.max(-1, Math.min(STEPS.length - 1, i));
+    applyReplay();
+    renderPanel();
+  }
+  function startReplay() {
+    replay = { i: -1 };
+    openNotes.clear(); drawLabels();
+    applyReplay(); renderPanel();
+  }
+  function exitReplay() {
+    replay = null;
+    linkSel.classed("rp-past", false); casingSel.classed("rp-past", false); labelSel.classed("rp-past", false);
+    focus(selected); renderPanel();
+  }
+  document.addEventListener("keydown", e => {
+    if (!replay || /INPUT|TEXTAREA/.test(document.activeElement?.tagName || "")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); replayGo(replay.i + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); replayGo(replay.i - 1); }
+  });
+  function replayHTML() {
+    const total = STEPS.length, i = replay.i;
+    const who = n => `${n.isCluster ? `<span class="tl-faces">${(TL_REP[n.id] || n.nodes.slice(0, 2).map(m => m.id)).map(id => avatar(byId.get(id), "av-tl")).join("")}</span>` : avatar(n, "av-tl")}<span class="tl-who">${esc(n.name)}</span>`;
+    const row = (l, cur) => {
+      const a = byId.get(sid(l.source)), b = byId.get(sid(l.target));
+      return `<div class="rp-ev">${who(a)}<span class="tl-arrow">${l.both || l.twoWay ? "↔" : "→"}</span>${who(b)}<b>${esc(l.label)}</b>` +
+        (cur && l.desc ? `<div class="rel-note rp-note">${fmt(l.desc)}</div>` : "") + `</div>`;
+    };
+    return `<button class="back-btn rp-exit" type="button">← 回到人物資訊</button>
+      <h3 class="rp-title">事件順序回放</h3>
+      <p class="muted rp-hint">按「下一事件」讓箭頭依序出現（鍵盤 ← → 也可以）；點清單中的事件可直接跳到那一步</p>
+      <div class="rp-ctrl">
+        <button class="rp-prev" type="button"${i < 0 ? " disabled" : ""}>◀ 上一事件</button>
+        <span class="rp-count">${i < 0 ? "尚未開始" : STEPS[i] === 0 ? "背景" : `${STEPS[i]} / ${STEPS[total - 1]}`}</span>
+        <button class="rp-next" type="button"${i >= total - 1 ? " disabled" : ""}>下一事件 ▶</button>
+      </div>
+      <div class="rp-list">` + STEPS.map((k, j) =>
+        `<div class="rp-step ${j < i ? "past" : j === i ? "cur" : "future"}" data-j="${j}">
+          <span class="tl-no${k === 0 ? " bg" : ""}">${k === 0 ? "背景" : k}</span>
+          <div class="rp-body">${stepLinks(k).map(l => row(l, j === i)).join("")}</div>
+        </div>`).join("") + `</div>`;
+  }
+
   // 瀏覽紀錄：右側欄「上一頁」用（null＝人物列表）
   const navStack = [];
   // fromGraph：從關係圖點的人物／群體 → 右側欄重新開始（清掉上一頁紀錄，上一頁直接回人物列表）
   function select(id, isBack, fromGraph) {
+    if (replay) return; // 回放中不切換人物（按「回到人物資訊」離開）
     id = id ?? null;
     if (fromGraph) navStack.length = 0;
     else if (!isBack && id !== selected) {
@@ -508,8 +580,23 @@
   }
   function renderPanel() {
     const p = document.getElementById("panel");
+    if (replay) {
+      p.innerHTML = replayHTML();
+      p.querySelector(".rp-exit").onclick = exitReplay;
+      p.querySelector(".rp-prev").onclick = () => replayGo(replay.i - 1);
+      p.querySelector(".rp-next").onclick = () => replayGo(replay.i + 1);
+      p.querySelectorAll(".rp-step").forEach(el => el.onclick = e => {
+        if (e.target.closest("a")) return;
+        replayGo(+el.dataset.j);
+      });
+      // 把目前事件捲到右側欄可見的位置（只捲右側欄，不捲整頁）
+      const cur = p.querySelector(".rp-step.cur");
+      if (cur && !isMobile()) p.scrollTop = Math.max(0, cur.offsetTop - p.clientHeight / 3);
+      return;
+    }
+    const replayBtn = `<button class="replay-btn" type="button">▶ 事件順序回放<span>箭頭依事件發生順序一個一個出現</span></button>`;
     if (!selected) {
-      p.innerHTML = `<p class="muted">點選一個人物查看資訊</p>
+      p.innerHTML = replayBtn + `<p class="muted">點選一個人物查看資訊</p>
         <h4>人物（${people.length}）</h4>` + sortedPeople().map(item).join("") +
         (clusters.length ? `<h4>群體（${clusters.length}）</h4>` + clusters.map(item).join("") : "");
     } else {
@@ -517,7 +604,7 @@
       // 依事件順序排列：背景關係最前面，接著 ①②③…
       const rels = links.filter(l => sid(l.source) === selected || sid(l.target) === selected)
         .sort((a, b) => (a.bg ? 0 : a.order || 999) - (b.bg ? 0 : b.order || 999) || (a.sub ?? 1) - (b.sub ?? 1));
-      p.innerHTML = `<button class="back-btn" type="button">← 上一頁</button>
+      p.innerHTML = replayBtn + `<button class="back-btn" type="button">← 上一頁</button>
         <div class="panel-head${n.main ? " head-main" : ""}">${n.isCluster ? "" : avatar(n, "av-big")}<div>
         <h3>${esc(n.name)}</h3>
         <div class="role">${esc(n.isCluster ? "群體" : n.role)}</div>
@@ -545,6 +632,7 @@
     if (toAi) toAi.onclick = e => { e.preventDefault(); p.querySelector(".ai-title")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
     const back = p.querySelector(".back-btn");
     if (back) back.onclick = () => select(navStack.length ? navStack.pop() : null, true);
+    p.querySelector(".replay-btn").onclick = startReplay;
     p.scrollTop = 0;
   }
 
