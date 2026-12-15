@@ -118,7 +118,7 @@ window.RELATION_DATA = {
       desc: "建議撤掉和簡幸甫有關的水果店選舉看板\n爭議：\n- 部分民眾黨支持者認為，不該以尚未確定的事情要求候選人撤看板，有未審先判之虞\n- 洛狗則認為這是選戰輿論上的需求，撤掉比較好\n許甫回應：\n- 站在選戰角度，確實撤掉比較好\n- 但撤掉等於一種表態，不符合他面對事情的查證精神" },
     { source: "luogou", target: "xufu", label: "一起直播宣傳選戰", order: 11, sub: 0, color: "#5fb36f", via: [[-1.45, 1.78], [1.45, 1.15]], labelAt: 0.5,
       desc: "直播中問到對簡K事件感想：\n- 許甫表示和簡幸甫並沒這麼熟\n- 希望勿枉勿縱，但還是要等待證據\n後續：\n- 此直播被問爆幫指控為幫許甫洗白和簡的關係\n- 問爆幫以此認定洛狗被許甫等人派系吸收\n直播影片：\n1.[洛狗：許甫直球回應簡K事件？是什麼讓他踏上從政之路？](https://youtu.be/sQdOnzRpQSI)" },
-    { source: "duo", target: "jian", label: "索取資訊", order: 20, desc: "尚未取得資訊", via: [[-1.15, 1.42], [0.5, 0.9]] },
+    { source: "duo", target: "jian", label: "索取資訊", order: 20, desc: "已取得簡幸甫對各項指控的回應：\n1.偷拍事件\n2.陳世軒服務處下跪事件\n3.水果店監視器看妹分享到群組\n4.黨內獵豔指控\n（內容詳見簡幸甫的人物備註「面對指控的回應」）", via: [[-1.15, 1.42], [0.5, 0.9]] },
     { source: "duo", target: "rude", label: "索取資訊", order: 15, offset: 14, curve: 0.25, labelAt: 0.42,
       desc: "- 維持合作關係\n- 建議不禮貌鄉民團走合法調解路徑" },
     { source: "rude", target: "duo", label: "協助澄清", order: 15, color: "#5fb36f", desc: "澄清洛狗、鶴鶴被問爆幫造謠的事件\n澄清截圖：\n![不禮貌鄉民團發文澄清：洛狗並非外界認為的暗助男方，團隊也曾協助收集網路輿情、分析男方戰術](img/rude_clarify_luogou.jpg)", offset: 14, labelAt: 0.3 },
