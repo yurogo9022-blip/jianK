@@ -227,7 +227,20 @@
       const fit = () => {
         fo.attr("width", NOTE_W).attr("x", -NOTE_W / 2);
         const w = box.offsetWidth, h = box.offsetHeight; // 框依內容縮放，置中在文字下方
-        fo.attr("x", -w / 2).attr("width", w + 2).attr("height", h + 4);
+        fo.attr("x", -w / 2).attr("width", w + 2).attr("height", h + 4).attr("y", 10);
+        // 超出關係圖範圍（例如太靠底、會被下方大事記切掉）：先改放到文字上方，還不夠就往內推
+        const W = wrap.getBoundingClientRect(), r = fo.node().getBoundingClientRect(), M = 6;
+        const k = r.height / (h + 4) || 1;
+        let dy = 0, dx = 0;
+        if (r.bottom > W.bottom - M) {
+          const up = -(h + 4) - 26 - 10; // 放到線上文字上方
+          dy = (up - 10) * k;
+          if (r.top + dy < W.top + M) dy = (W.bottom - M) - r.bottom; // 上方也放不下：貼齊底邊
+        }
+        if (r.top + dy < W.top + M) dy = W.top + M - r.top;
+        if (r.right > W.right - M) dx = W.right - M - r.right;
+        if (r.left + dx < W.left + M) dx = W.left + M - r.left;
+        fo.attr("y", 10 + dy / k).attr("x", -w / 2 + dx / k);
       };
       fit();
       box.querySelectorAll("img").forEach(img => { if (!img.complete) img.onload = fit; }); // 圖片載入後重新量大小
