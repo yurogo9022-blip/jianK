@@ -88,6 +88,7 @@ window.RELATION_DATA = {
     { source: "rude", target: "2chill", label: "發影片回擊", order: 9, desc: "回應影片：\n1.[民眾黨前中評委偷拍小草KK事件](https://youtu.be/ouFimXZpeME)", color: "#d8574b", offset: 11, labelAt: 0.25 },
     { source: "wenbao", target: "chenshixuan", label: "攻擊", order: 11, color: "#d8574b", curve: -0.15, offset: -10, labelAt: 0.82,
       desc: "質疑：\n- 陳世軒是包庇文化的一員\n- 協助掩蓋簡幸甫到陳世軒服務處道歉一事，使簡幸甫成為中評委" },
+    { source: "meme", target: "wenbao", label: "後期開戰", order: 21, color: "#d8574b", offset: 12, labelAt: 0.35, desc: "" },
     { source: "wenbao", target: "meme", label: "攻擊", order: 14, color: "#d8574b", labelAt: 0.47,
       desc: "- 早期迷因台式民主支持KK時，指控其暗助簡幸甫\n- 後期迷因台式民主向簡幸甫道歉後，問爆幫貼文痛批迷因洗白簡幸甫" },
     { source: "wenbao", target: "tpp", label: "攻擊", order: 10, color: "#d8574b", curve: 0.12, offset: -14, labelAt: 0.25, desc: "- 質疑處理速度\n- 質疑包庇簡幸甫" },
