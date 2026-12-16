@@ -747,6 +747,40 @@
     };
   });
 
+  // ---------- 右下角「近期更新」小視窗 ----------
+  const UPD = (D.updates || []).map(u => {
+    const li = u.link ? links.findIndex(l => sid(l.source) === u.link[0] && sid(l.target) === u.link[1] && l.label === u.link[2]) : -1;
+    return { ...u, li, ok: li >= 0 || (u.node && byId.has(u.node)) };
+  }).filter(u => u.ok);
+  if (UPD.length) {
+    const box = document.createElement("div");
+    box.id = "updates";
+    box.innerHTML = `<div class="up-head"><span>近期更新</span><button class="up-toggle" title="收合／展開">▾</button></div>
+      <div class="up-list">${UPD.map((u, k) => `<div class="up-item" data-k="${k}"><span class="up-date">${esc(u.date)}</span>${esc(u.text)}</div>`).join("")}</div>`;
+    document.getElementById("graph-wrap").appendChild(box);
+    ["wheel", "mousedown", "touchstart", "pointerdown"].forEach(t => box.addEventListener(t, e => e.stopPropagation()));
+    box.querySelector(".up-toggle").onclick = () => {
+      box.classList.toggle("collapsed");
+      box.querySelector(".up-toggle").textContent = box.classList.contains("collapsed") ? "▸" : "▾";
+    };
+    box.querySelectorAll(".up-item").forEach(el => {
+      const u = UPD[+el.dataset.k];
+      if (u.li >= 0) {
+        el.onmouseenter = () => { if (!replay) focus(null, u.li); };
+        el.onmouseleave = () => { if (!replay) focus(selected); };
+      }
+      el.onclick = () => {
+        if (replay) exitReplay();
+        if (u.li >= 0) {
+          const l = links[u.li];
+          if (l.desc && !openNotes.has(u.li)) toggleNote(l);
+          focus(null, u.li);
+        } else select(u.node);
+        if (isMobile()) document.getElementById("graph-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    });
+  }
+
   renderPanel(); renderTable(); focus(null);
   // 網址加 #人物id 會直接選取該人物（例：index.html#jian）
   const h = decodeURIComponent(location.hash.slice(1));

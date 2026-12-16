@@ -30,7 +30,24 @@
 //   labelAt 線上文字的位置（0＝起點，1＝終點，預設 0.5）
 //   labelShift 線上文字額外平移 [x, y]（px）
 //   offset 整條線往側邊平移幾 px（兩條來回的線都填同一個數字就會並排）
+//
+// updates：關係圖右下角「近期更新」小視窗（新的放最上面）
+//   link: [起點id, 終點id, 關係文字] → 點了展開那條線的備註
+//   node: 人物id → 點了打開那個人的資訊
 window.RELATION_DATA = {
+  updates: [
+    { date: "12/16", text: "廖志杰最新留言：「至於兩人到底有沒有上床，就見仁見智了」", link: ["liao", "jian", "反轉攻擊"] },
+    { date: "12/16", text: "簡幸甫指控中評會洩密、查A案辦B案", link: ["jian", "tpp", "指控洩密"] },
+    { date: "12/16", text: "廖志杰回應迷因，貼圖稱是「簡幸甫發的性愛影片」", link: ["liao", "meme", "反擊"] },
+    { date: "12/16", text: "迷因發文指控甘蔗翹掉共識營去約會（已刪文）", link: ["meme", "liao", "指控"] },
+    { date: "12/16", text: "簡幸甫認為甘蔗背叛兄弟", link: ["jian", "liao", "認為背叛兄弟"] },
+    { date: "12/16", text: "泰迪熊在 Threads 爆破廖志杰", link: ["teddy", "liao", "爆破"] },
+    { date: "12/16", text: "甘蔗先發文澄清，後又反轉攻擊簡幸甫", link: ["liao", "jian", "發文澄清"] },
+    { date: "12/16", text: "迷因向 NANA、2CHILL 道歉", link: ["meme", "nana", "道歉"] },
+    { date: "12/16", text: "簡幸甫回應四項指控", node: "jian" },
+    { date: "12/15", text: "迷因斗內打斷許甫採訪直播", link: ["meme", "xufu", "攻擊"] },
+    { date: "12/15", text: "迷因與問爆幫後期開戰", link: ["meme", "wenbao", "後期開戰"] },
+  ],
   title: "簡K事件 全網最詳細關係網",
   groups: {
     "事件主角": "#d9a35b",
