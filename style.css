@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark; /* 宣告本站本來就是深色：避免三星瀏覽器等「強制深色模式」把文字外框反轉成白色 */
   --bg: #15130f;
   --bg2: #1e1b16;
   --card: #25211b;
@@ -308,3 +309,9 @@ td.empty { color: var(--muted); text-align: center; padding: 24px; cursor: defau
 .rp-ev b { color: var(--accent); margin-left: 4px; }
 .rp-note { margin-top: 6px; cursor: auto; }
 .rp-past { opacity: .45; }
+
+/* 三星瀏覽器／部分 Android 瀏覽器：網站有提供深色樣式時就不會強制反轉顏色 */
+@media (prefers-color-scheme: dark) {
+  html, body { background: var(--bg); }
+  .node text, .link-label { stroke: var(--bg); }
+}
