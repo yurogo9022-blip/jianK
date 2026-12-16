@@ -194,6 +194,8 @@
     .on("mouseenter", (e, d) => focus(null, d.i))
     .on("mouseleave", () => focus(selected))
     .on("click", (e, d) => { e.stopPropagation(); toggleNote(d); });
+  // 主線重點的大箭頭（含白框）蓋在其他箭頭上面；但仍在人物、線上文字之下，滑鼠感應線維持最上層
+  casingSel.raise(); linkSel.filter(d => d.main).raise(); hitSel.raise();
 
   // 線上的字＋可展開的備註
   const labelSel = labelG.selectAll("g").data(links).join("g").attr("class", d => "link-lab" + (d.main ? " main-cause" : ""))
