@@ -593,6 +593,7 @@
   }
   function renderPanel() {
     const p = document.getElementById("panel");
+    p.classList.toggle("replaying", !!replay);
     if (replay) {
       p.innerHTML = replayHTML();
       p.querySelector(".rp-exit").onclick = exitReplay;
@@ -604,7 +605,9 @@
       });
       // 把目前事件捲到右側欄可見的位置（只捲右側欄，不捲整頁）
       const cur = p.querySelector(".rp-step.cur");
-      if (cur && !isMobile()) p.scrollTop = Math.max(0, cur.offsetTop - p.clientHeight / 3);
+      // 電腦版：按鈕區固定不動，只捲下方的事件清單
+      const list = p.querySelector(".rp-list");
+      if (cur && !isMobile()) list.scrollTop = Math.max(0, cur.offsetTop - list.clientHeight / 3);
       return;
     }
     const replayBtn = `<button class="replay-btn" type="button">▶ 事件順序回放<span>箭頭依事件發生順序一個一個出現</span></button>`;

@@ -295,7 +295,7 @@ td.empty { color: var(--muted); text-align: center; padding: 24px; cursor: defau
   color: #15130f; font-size: 15px; font-weight: bold; cursor: pointer; }
 .rp-ctrl .rp-prev { background: transparent; color: var(--accent); }
 .rp-ctrl button:disabled { opacity: .3; cursor: default; }
-.rp-count { min-width: 70px; text-align: center; color: var(--muted); font-size: 14px; }
+.rp-count { width: 80px; flex: none; text-align: center; color: var(--muted); font-size: 14px; }
 .rp-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
 .rp-step { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; }
 .rp-step .tl-no { min-width: 30px; height: 30px; font-size: 14px; }
@@ -314,4 +314,12 @@ td.empty { color: var(--muted); text-align: center; padding: 24px; cursor: defau
 @media (prefers-color-scheme: dark) {
   html, body { background: var(--bg); }
   .node text, .link-label { stroke: var(--bg); }
+}
+
+/* 事件順序回放（電腦版）：上方標題＋上一／下一事件按鈕固定，只有事件清單捲動，按鈕不會跳動 */
+@media not all and (max-width: 900px) and (pointer: coarse) {
+  #panel.replaying { display: flex; flex-direction: column; overflow: hidden; }
+  #panel.replaying > * { flex: none; }
+  #panel.replaying .rp-ctrl { position: static; }
+  #panel.replaying .rp-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; position: relative; padding-right: 4px; }
 }
