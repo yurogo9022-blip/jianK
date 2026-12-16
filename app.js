@@ -15,7 +15,7 @@
   const hidden = new Set();
   let selected = null, query = "", sortKey = null, sortDir = 1;
 
-  { const h = document.getElementById("title"); h.textContent = D.title || "人物關係網"; const s = document.createElement("span"); s.className = "title-tip"; s.textContent = "（推薦使用電腦觀看）"; h.appendChild(s); const d = document.createElement("div"); d.className = "title-note"; d.textContent = "此網頁為洛狗所創，僅代表洛狗主觀分析觀點，不全然代表客觀事實"; h.appendChild(d); }
+  { const h = document.getElementById("title"); h.textContent = D.title || "人物關係網"; const s = document.createElement("span"); s.className = "title-tip"; s.textContent = "（推薦使用電腦觀看）"; h.appendChild(s); const d = document.createElement("div"); d.className = "title-note"; d.textContent = "此網頁為洛狗所創，僅代表洛狗主觀分析觀點，不全然代表客觀事實，另有AI客觀協助事件分析判斷"; h.appendChild(d); }
   document.title = D.title || "人物關係網";
 
   // ---------- 備註排版 ----------
