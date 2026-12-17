@@ -36,7 +36,7 @@
 //   node: 人物id → 點了打開那個人的資訊
 window.RELATION_DATA = {
   updates: [
-    { date: "12/17", text: "迷因對上官澈提告：上官澈稱迷因是怕被簡幸甫告才反水", node: "meme" },
+    { date: "12/17", text: "迷因對上官澈（問爆幫）提告：上官澈稱迷因是怕被簡幸甫告才反水", link: ["meme", "wenbao", "後期開戰"] },
     { date: "12/16", text: "廖志杰發文「誰也別想動我家人」，回應迷因的「老婆小孩怎麼辦？」", link: ["liao", "meme", "反擊"] },
     { date: "12/16", text: "廖志杰最新留言：「至於兩人到底有沒有上床，就見仁見智了」", link: ["liao", "jian", "反轉攻擊"] },
     { date: "12/16", text: "簡幸甫指控中評會洩密、查A案辦B案", link: ["jian", "tpp", "指控洩密"] },
@@ -114,7 +114,7 @@ window.RELATION_DATA = {
     { source: "rude", target: "2chill", label: "發影片回擊", order: 9, desc: "回應影片：\n1.[民眾黨前中評委偷拍小草KK事件](https://youtu.be/ouFimXZpeME)", color: "#d8574b", offset: 11, labelAt: 0.25 },
     { source: "wenbao", target: "chenshixuan", label: "攻擊", order: 11, color: "#d8574b", curve: -0.15, offset: -10, labelAt: 0.82,
       desc: "質疑：\n- 陳世軒是包庇文化的一員\n- 協助掩蓋簡幸甫到陳世軒服務處道歉一事，使簡幸甫成為中評委" },
-    { source: "meme", target: "wenbao", label: "後期開戰", order: 22, color: "#d8574b", offset: 12, labelAt: 0.35, desc: "- 邏輯思考留言嘲諷迷因只斗內KK 1681元，卻給簡幸甫10萬（60倍），並暗指迷因是為了「緩刑」、怕被簡幸甫提告才付這10萬\n- 迷因截圖回應，表示會將邏輯思考一起提告\n截圖：\n![迷因台式民主截圖回應邏輯思考的留言](img/meme_vs_logic.jpg)" },
+    { source: "meme", target: "wenbao", label: "後期開戰", order: 22, color: "#d8574b", offset: 12, labelAt: 0.35, desc: "- 邏輯思考留言嘲諷迷因只斗內KK 1681元，卻給簡幸甫10萬（60倍），並暗指迷因是為了「緩刑」、怕被簡幸甫提告才付這10萬\n- 迷因截圖回應，表示會將邏輯思考一起提告\n截圖：\n![迷因台式民主截圖回應邏輯思考的留言](img/meme_vs_logic.jpg)\n後續：\n- 迷因對上官澈（被歸在問爆幫、與邏輯思考關係要好，也是這次要選黨代表的人）提出法律告訴，貼出已寫好的訴狀\n- 起因：上官澈對外宣稱，迷因是因為怕被簡幸甫提告才反水（與邏輯思考「緩刑」的說法相同）\n- 迷因的說法：簡幸甫沒有告他；是他自己主動去找簡幸甫，不是簡幸甫來接觸他（稱有證據、證人）\n![迷因發文：已對上官澈提告，附訴狀](img/meme_sue_shangguan.jpg)" },
     { source: "wenbao", target: "meme", label: "攻擊", order: 14, color: "#d8574b", labelAt: 0.47,
       desc: "- 早期迷因台式民主支持KK時，指控其暗助簡幸甫\n- 後期迷因台式民主向簡幸甫道歉後，問爆幫貼文痛批迷因洗白簡幸甫" },
     { source: "wenbao", target: "tpp", label: "攻擊", order: 10, color: "#d8574b", curve: 0.12, offset: -14, labelAt: 0.25, desc: "- 質疑處理速度\n- 質疑包庇簡幸甫" },
